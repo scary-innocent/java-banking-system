@@ -4,6 +4,32 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
 
+        
+
+        Account account = new Account("ACC001", "Savings", 0.0, "Active");
+
+        account.deposit(50000);
+        System.out.println(account.getBalance());
+        System.out.println(account.getTransactions().size());
+
+        account.withdraw(10000);
+        System.out.println(account.getBalance());
+        System.out.println(account.getTransactions().size());
+
+        account.withdraw(100000);
+        System.out.println(account.getTransactions().size());
+        // Displaying transaction details
+        System.out.println("========== TRANSACTION HISTORY ==========");
+        for (Transaction transaction : account.getTransactions()) {
+            System.out.println("Transaction ID: " + transaction.getTransactionId());
+            System.out.println("Transaction Type: " + transaction.getTransactionType());
+            System.out.println("Amount: " + transaction.getAmount());
+            System.out.println("Timestamp: " + transaction.getTimestamp());
+            System.out.println("Description: " + transaction.getDescription());
+            System.out.println("----------------------------------------");
+            
+        }
+
         Scanner scanner = new Scanner(System.in);
         ArrayList<String> transactions = new ArrayList<>();
 
@@ -11,12 +37,25 @@ public class Main {
         String name = scanner.nextLine();
         System.out.println("Hello, " + name + "! Welcome to our Bank");
 
+        System.out.print("Enter your email: ");
+        String email = scanner.nextLine();
+
+        System.out.print("Enter your phone number: ");
+        String phoneNumber = scanner.nextLine();
+
+        Customer customer1 = new Customer(
+        "C001",
+        name,
+        email,
+        phoneNumber
+        );
+
         System.out.print("Enter your Initial deposit: ");
         double balance = scanner.nextDouble();
 
         System.out.print("Enter amount to deposit: ");
         double deposit = scanner.nextDouble();
-        double firstDeposit = balance;
+        balance += deposit;
         // Menu Section
         int choice = 0;
         while (choice !=5) {
@@ -83,12 +122,14 @@ public class Main {
             }
         }
         scanner.close();
-
-
-        
-
+        System.out.println("\nCUSTOMER INFORMATION");
+        System.out.println("Customer ID: " + customer1.getCustomerId());
+        System.out.println("Customer Name: " + customer1.getName());
+        System.out.println("Customer Email: " + customer1.getEmail());
+        System.out.println("Phone Number: " + customer1.getPhoneNumber());
+     
         System.out.println("Account Holder: " + name);
-        System.out.println("Initial Balance: " + firstDeposit);
+        System.out.println("Initial Balance: " + balance);
         System.out.println("Updated Additional Deposit: " + deposit);
         System.out.println("Updated Balance: " + balance);
         
