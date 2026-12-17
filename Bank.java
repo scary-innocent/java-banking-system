@@ -36,6 +36,19 @@ public class Bank {
         }
         return null;
     }
+    // account registration
+    public boolean addAccountToCustomer(String customerId, Account account) {
+        Customer customer = findCustomerById(customerId);
+
+        if (customer == null || account == null) {
+            return false;
+        }
+        if (findAccountByNumber(account.getAccountNumber()) != null) {
+            return false;
+}
+        customer.addAccount(account);
+        return true;
+    }
     
     
 }

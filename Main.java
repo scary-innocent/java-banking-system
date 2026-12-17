@@ -4,9 +4,36 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
 
+        Bank bank = new Bank();
+        Customer customer = new Customer("CUS001", "John", "john@gmail.com", "08012345678");
+        bank.addCustomer(customer);
+        Account account = new Account("ACC001", "Savings", 0.0, "Active");
+        bank.addAccountToCustomer("CUS001", account);
+        System.out.println(customer.getAccounts().size());
+
+        Account account2 = new Account("ACC002", "Savings", 25000, "Active");
+        bank.addAccountToCustomer("CUS001", account2);
+        System.out.println(customer.getAccounts().size());
+
+
+        Customer customer2 = new Customer("CUS002", "Peter", "peter@gmail.com", "08098765432");
+        bank.addCustomer(customer2);
+        Account account3 = new Account("ACC003", "Savings", 10000, "Active");
+        bank.addAccountToCustomer("CUS002", account3);
+
+        System.out.println(customer.getAccounts().size());
+        System.out.println(customer2.getAccounts().size());
+
+
+        Account duplicateAccount = new Account("ACC001", "Savings", 5000, "Active");
+
+        System.out.println(bank.addAccountToCustomer("CUS002", duplicateAccount));
+        System.out.println(customer2.getAccounts().size());
+
+
         
 
-        Account account = new Account("ACC001", "Savings", 0.0, "Active");
+        //Account account = new Account("ACC001", "Savings", 0.0, "Active");
 
         account.deposit(50000);
         System.out.println(account.getBalance());
